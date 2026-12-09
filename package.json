@@ -1,0 +1,26 @@
+{
+  "name": "ppt-studio-ai",
+  "private": true,
+  "version": "2.0.0",
+  "description": "PPT Studio AI — AI 演示文稿创作与在线办公平台（第二阶段）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4174"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "katex": "^0.16.11",
+    "mammoth": "^1.8.0",
+    "pdfjs-dist": "^4.8.69",
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
