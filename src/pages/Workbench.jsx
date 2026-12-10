@@ -6,13 +6,14 @@ import { readFile, combineMaterials } from '../lib/importers'
 import { generateProject } from '../lib/generator'
 import { deepResearch, formatReferences } from '../lib/research'
 import { saveProject, saveWithVersion } from '../lib/store'
-import { isAiReady } from '../lib/ai'
+import { isAiReady, isSharedAi } from '../lib/ai'
 import { useUi } from '../components/Ui'
 
 const PPT_MODELS = [
   { id: 'builtin-template', label: '内置模板引擎（无需密钥）' },
-  { id: 'gpt-4o-mini', label: 'GPT-4o mini（需在设置中配置）' },
-  { id: 'gpt-4o', label: 'GPT-4o（需在设置中配置）' },
+  { id: 'ai-generate', label: 'AI 内容生成（点击即用）' },
+  { id: 'gpt-4o-mini', label: 'GPT-4o mini（设置中自配）' },
+  { id: 'gpt-4o', label: 'GPT-4o（设置中自配）' },
   { id: 'claude-sonnet', label: 'Claude Sonnet（兼容接口）' },
   { id: 'deepseek-chat', label: 'DeepSeek Chat（兼容接口）' }
 ]
@@ -108,7 +109,7 @@ export default function Workbench() {
             <p className="muted" style={{ maxWidth: '62ch' }}>输入自然语言需求，上传参考素材，选择模板与参数，一键生成可编辑的演示文稿。</p>
           </div>
           <span className={`badge ${isAiReady() ? 'ok' : 'off'}`}>
-            <span className="dot" />{isAiReady() ? 'AI 已配置' : 'AI 未配置 · 使用模板引擎'}
+            <span className="dot" />{isAiReady() ? (isSharedAi() ? 'AI 就绪 · 站点共享（直接生成）' : 'AI 就绪 · 自备密钥') : 'AI 未配置 · 使用模板引擎'}
           </span>
         </div>
 
