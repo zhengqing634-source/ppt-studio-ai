@@ -17,7 +17,7 @@ export default function Home() {
     <div className="page">
       <section className="hero">
         <div className="container">
-          <span className="eyebrow"><span style={{ width: 7, height: 7, borderRadius: 9, background: 'var(--accent-2)' }} /> AI PRESENTATION SUITE · 第二阶段</span>
+          <span className="eyebrow"><span style={{ width: 7, height: 7, borderRadius: 9, background: 'var(--accent-2)' }} /> AI PRESENTATION SUITE · 免费无限使用</span>
           <h1>
             从想法到演示，
             <br />
@@ -30,7 +30,7 @@ export default function Home() {
           <div className="wrap-row" style={{ marginTop: '2rem' }}>
             <Link className="btn btn--primary" to="/workbench">进入智能工作台 →</Link>
             <Link className="btn" to="/research">深度研究模式</Link>
-            <a className="btn btn--ghost" href="https://zhengqing634-source.github.io/aerifvx-site/" target="_blank" rel="noopener noreferrer">← 返回 AeRifvX 官网</a>
+            <a className="btn btn--ghost" href="../">← 返回 AeRifvX 官网</a>
           </div>
           <div className="wrap-row" style={{ marginTop: '2.6rem', gap: '2.2rem' }}>
             {[['12', '验收场景全覆盖'], ['6', '真实研究数据源'], ['8', '专业版式模板'], ['∞', '本地版本历史']].map(([v, l]) => (
@@ -63,8 +63,8 @@ export default function Home() {
           <h2 className="section-title">透明的能力边界</h2>
           <div className="grid-3">
             <div className="card">
-              <span className="badge ok"><span className="dot" />已实现 · 本地</span>
-              <p className="muted" style={{ marginTop: '0.85rem' }}>生成、编辑、导出 PPTX/PDF、演示播放、版本管理、文件中心——全部浏览器本地真实运行。</p>
+              <span className="badge ok"><span className="dot" />已实现 · 本地 · 无限使用</span>
+              <p className="muted" style={{ marginTop: '0.85rem' }}>生成、编辑、导出 PPTX/PDF、演示播放、版本管理、文件中心——全部浏览器本地真实运行，不限次数，不消耗额度/次数/积分。</p>
             </div>
             <div className="card">
               <span className="badge">AI · 你的密钥</span>
@@ -72,7 +72,7 @@ export default function Home() {
             </div>
             <div className="card">
               <span className="badge warn">需后端 · 不虚构</span>
-              <p className="muted" style={{ marginTop: '0.85rem' }}>团队协作与在线支付需要服务端权限验证，当前未接入后端，界面如实标注，不伪装已授权。</p>
+              <p className="muted" style={{ marginTop: '0.85rem' }}>团队协作需要服务端权限验证，当前未接入后端，界面如实标注，不伪装已授权。</p>
             </div>
           </div>
         </div>

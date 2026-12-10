@@ -5,7 +5,7 @@ import { TEMPLATES, DESIGN_STYLES, SLIDE_RATIOS } from '../lib/themes'
 import { readFile, combineMaterials } from '../lib/importers'
 import { generateProject } from '../lib/generator'
 import { deepResearch, formatReferences } from '../lib/research'
-import { saveProject, saveWithVersion, quotaCheck, quotaConsume } from '../lib/store'
+import { saveProject, saveWithVersion } from '../lib/store'
 import { isAiReady } from '../lib/ai'
 import { useUi } from '../components/Ui'
 
@@ -55,8 +55,6 @@ export default function Workbench() {
 
   async function handleGenerate() {
     if (!topic.trim()) return toast('请先输入制作需求（主题）', 'error')
-    const quota = quotaCheck('pptCount')
-    if (!quota.ok) return toast(`本月 PPT 生成额度已用尽（${quota.used}/${quota.limit}）`, 'error')
     setBusy(true)
     setLogs([])
     try {
@@ -90,7 +88,6 @@ export default function Workbench() {
       }
       saveProject(project)
       saveWithVersion(project, '初始生成')
-      quotaConsume('pptCount')
       log(`✅ 生成完成（${mode} 通道）：${project.slides.length} 页，已保存到文件中心`, 'done')
       toast(`生成完成：${project.slides.length} 页`, 'ok')
       setTimeout(() => nav(`/editor/${project.id}`), 600)

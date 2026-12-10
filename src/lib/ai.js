@@ -5,7 +5,7 @@
  * - 站点不内置、不存储、不转发任何平台凭据；密钥仅保存在用户本机 localStorage
  * - 严格提示词：引用与数据只能来自给定素材，禁止编造来源
  */
-import { getSettings, logAiCall, quotaCheck, quotaConsume } from './store'
+import { getSettings, logAiCall } from './store'
 
 export function getAiConfig() {
   return getSettings().ai
@@ -21,12 +21,6 @@ export async function chat(messages, { json = false, temperature = 0.6, maxToken
   if (!isAiReady()) {
     const err = new Error('AI 未配置：请在「设置」中填写 API 地址与密钥后使用（站点不内置任何密钥）')
     err.code = 'no-config'
-    throw err
-  }
-  const quota = quotaCheck('aiCalls')
-  if (!quota.ok) {
-    const err = new Error(`本月 AI 调用额度已用尽（${quota.used}/${quota.limit}），请在「设置 · 商业化」中升级套餐`)
-    err.code = 'quota'
     throw err
   }
   const base = ai.endpoint.replace(/\/+$/, '')
@@ -55,7 +49,6 @@ export async function chat(messages, { json = false, temperature = 0.6, maxToken
   }
   const data = await res.json()
   const content = data?.choices?.[0]?.message?.content ?? ''
-  quotaConsume('aiCalls')
   logAiCall('chat', true, `model=${ai.model} tokens=${data?.usage?.total_tokens || '?'}`)
   return content
 }

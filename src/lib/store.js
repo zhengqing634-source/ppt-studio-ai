@@ -1,8 +1,8 @@
 /**
  * store — 本地数据层（localStorage 持久化）
  * ---------------------------------------------------------------
- * 真实实现：项目、页面、版本历史、文件夹、收藏、搜索、AI 配置、额度、价格配置。
- * 明确边界：团队协作/支付为「需后端」能力，本地仅存演示数据并做 fail-closed 校验。
+ * 真实实现：项目、页面、版本历史、文件夹、收藏、搜索、AI 配置。
+ * 明确边界：团队协作为「需后端」能力，本地仅存演示数据并做 fail-closed 校验。
  */
 const NS = 'pptstudio:'
 const listeners = new Set()
@@ -33,42 +33,20 @@ export function subscribe(fn) {
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
 
-/* ---------------- 设置（AI BYOK / 价格 / 计划） ---------------- */
+/* ---------------- 设置（AI BYOK） ---------------- */
 
 export const DEFAULT_SETTINGS = {
-  ai: { endpoint: '', apiKey: '', model: 'gpt-4o-mini', enabled: false },
-  plan: 'free',
-  pricing: {
-    free: { name: 'Free', priceCny: 0, aiCalls: 20, storageMb: 50, pptPerMonth: 5, templates: '基础模板', export: 'PPTX（含水印）', collab: false },
-    pro: { name: 'Pro', priceCny: 39, aiCalls: 500, storageMb: 2048, pptPerMonth: 100, templates: '全部模板', export: 'PPTX / PDF', collab: false },
-    business: { name: 'Business', priceCny: 199, aiCalls: 5000, storageMb: 20480, pptPerMonth: 1000, templates: '全部模板 + 品牌定制', export: 'PPTX / PDF / 批量', collab: true }
-  },
-  usage: { aiCalls: 0, pptCount: 0, periodStart: '' }
+  ai: { endpoint: '', apiKey: '', model: 'gpt-4o-mini', enabled: false }
 }
 
 export function getSettings() {
   const s = read('settings', null) || DEFAULT_SETTINGS
-  return { ...DEFAULT_SETTINGS, ...s, ai: { ...DEFAULT_SETTINGS.ai, ...(s.ai || {}) }, pricing: { ...DEFAULT_SETTINGS.pricing, ...(s.pricing || {}) }, usage: { ...DEFAULT_SETTINGS.usage, ...(s.usage || {}) } }
+  return { ...DEFAULT_SETTINGS, ...s, ai: { ...DEFAULT_SETTINGS.ai, ...(s.ai || {}) } }
 }
 
 export function saveSettings(patch) {
   const next = { ...getSettings(), ...patch }
   return write('settings', next)
-}
-
-/** 额度检查（本地计数；服务端计费需后端） */
-export function quotaCheck(kind) {
-  const s = getSettings()
-  const plan = s.pricing[s.plan] || s.pricing.free
-  const used = s.usage[kind] || 0
-  return { ok: used < plan[kind], used, limit: plan[kind] }
-}
-
-export function quotaConsume(kind, n = 1) {
-  const s = getSettings()
-  s.usage[kind] = (s.usage[kind] || 0) + n
-  if (!s.usage.periodStart) s.usage.periodStart = new Date().toISOString().slice(0, 7)
-  return write('settings', s)
 }
 
 /* ---------------- 项目 / 页面 / 版本 ---------------- */

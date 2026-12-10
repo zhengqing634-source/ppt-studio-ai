@@ -85,28 +85,6 @@ export default function Settings() {
           </div>
         </div>
 
-        {/* 商业化配置（管理员） */}
-        <div className="card" style={{ marginTop: '1.5rem', display: 'grid', gap: '1.05rem' }}>
-          <div className="spread">
-            <strong>商业化配置（管理员）</strong>
-            <span className="badge warn">价格由管理员配置</span>
-          </div>
-          <p className="fine">修改各套餐价格与额度。支付系统未接入，此处仅影响展示与本地额度。</p>
-          <table className="table">
-            <thead><tr><th>套餐</th><th>价格 ¥/月</th><th>AI 次数</th><th>生成份数</th></tr></thead>
-            <tbody>
-              {Object.entries(s.pricing).map(([key, p]) => (
-                <tr key={key}>
-                  <td>{p.name}</td>
-                  <td><input className="input tnum" style={{ width: 90 }} type="number" value={p.priceCny} onChange={(e) => patch({ pricing: { ...s.pricing, [key]: { ...p, priceCny: +e.target.value } } })} /></td>
-                  <td><input className="input tnum" style={{ width: 90 }} type="number" value={p.aiCalls} onChange={(e) => patch({ pricing: { ...s.pricing, [key]: { ...p, aiCalls: +e.target.value } } })} /></td>
-                  <td><input className="input tnum" style={{ width: 90 }} type="number" value={p.pptPerMonth} onChange={(e) => patch({ pricing: { ...s.pricing, [key]: { ...p, pptPerMonth: +e.target.value } } })} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
         {/* 数据管理 */}
         <div className="card" style={{ marginTop: '1.5rem', display: 'grid', gap: '1.05rem' }}>
           <strong>数据管理（浏览器本地）</strong>

@@ -8,7 +8,6 @@ import Editor from './pages/Editor'
 import Present from './pages/Present'
 import Files from './pages/Files'
 import Research from './pages/Research'
-import Pricing from './pages/Pricing'
 import Settings from './pages/Settings'
 
 function Shell() {
@@ -25,7 +24,6 @@ function Shell() {
         <Route path="/present/:id" element={<Present />} />
         <Route path="/files" element={<Files />} />
         <Route path="/research" element={<Research />} />
-        <Route path="/pricing" element={<Pricing />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Home />} />
       </Routes>

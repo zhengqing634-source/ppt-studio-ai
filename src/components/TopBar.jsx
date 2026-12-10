@@ -1,6 +1,5 @@
 import React from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { getSettings } from '../lib/store'
 
 const Logo = () => (
   <svg className="logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -11,8 +10,6 @@ const Logo = () => (
 )
 
 export default function TopBar() {
-  const s = getSettings()
-  const plan = s.pricing[s.plan] || s.pricing.free
   return (
     <header className="topbar">
       <Link to="/" className="brand">
@@ -25,11 +22,9 @@ export default function TopBar() {
         <NavLink to="/workbench" className={({ isActive }) => (isActive ? 'active' : '')}>工作台</NavLink>
         <NavLink to="/files" className={({ isActive }) => (isActive ? 'active' : '')}>文件中心</NavLink>
         <NavLink to="/research" className={({ isActive }) => (isActive ? 'active' : '')}>深度研究</NavLink>
-        <NavLink to="/pricing" className={({ isActive }) => (isActive ? 'active' : '')}>商业化</NavLink>
         <NavLink to="/settings" className={({ isActive }) => (isActive ? 'active' : '')}>设置</NavLink>
       </nav>
       <div className="spacer" />
-      <span className="badge off" title="当前套餐">{plan.name}</span>
     </header>
   )
 }
